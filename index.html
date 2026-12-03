@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Activity Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Student Activity Management System</h1>
+      <p>Track student participation in clubs, sports, workshops, and events</p>
+    </header>
+
+    <!-- Summary Cards -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <h3>Total Records</h3>
+        <p id="totalCount">0</p>
+      </div>
+      <div class="stat-card">
+        <h3>Completed</h3>
+        <p id="completedCount">0</p>
+      </div>
+      <div class="stat-card">
+        <h3>Ongoing</h3>
+        <p id="ongoingCount">0</p>
+      </div>
+    </section>
+
+    <!-- Activity Form -->
+    <section class="card form-section">
+      <h2 id="formTitle">Log New Student Activity</h2>
+      <form id="activityForm">
+        <input type="hidden" id="editId">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="studentName">Student Name</label>
+            <input type="text" id="studentName" placeholder="e.g., Aarav Sharma" required>
+          </div>
+          <div class="form-group">
+            <label for="rollNo">Roll Number</label>
+            <input type="text" id="rollNo" placeholder="e.g., CS2026-01" required>
+          </div>
+          <div class="form-group">
+            <label for="activityName">Activity / Event Name</label>
+            <input type="text" id="activityName" placeholder="e.g., Inter-College Hackathon" required>
+          </div>
+          <div class="form-group">
+            <label for="category">Category</label>
+            <select id="category" required>
+              <option value="Technical">Technical</option>
+              <option value="Sports">Sports</option>
+              <option value="Cultural">Cultural</option>
+              <option value="NSS / Volunteering">NSS / Volunteering</option>
+              <option value="Workshop">Workshop</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="activityDate">Date</label>
+            <input type="date" id="activityDate" required>
+          </div>
+          <div class="form-group">
+            <label for="status">Status</label>
+            <select id="status" required>
+              <option value="Ongoing">Ongoing</option>
+              <option value="Completed">Completed</option>
+              <option value="Registered">Registered</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" id="submitBtn" class="btn btn-primary">Add Activity</button>
+          <button type="button" id="cancelBtn" class="btn btn-secondary hidden">Cancel Edit</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Filter & Table Section -->
+    <section class="card table-section">
+      <div class="controls">
+        <input type="text" id="searchInput" placeholder="Search by student name, roll no, or activity...">
+        <select id="filterCategory">
+          <option value="All">All Categories</option>
+          <option value="Technical">Technical</option>
+          <option value="Sports">Sports</option>
+          <option value="Cultural">Cultural</option>
+          <option value="NSS / Volunteering">NSS / Volunteering</option>
+          <option value="Workshop">Workshop</option>
+        </select>
+      </div>
+
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Roll No</th>
+              <th>Student Name</th>
+              <th>Activity</th>
+              <th>Category</th>
+              <th>Date</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="activityTableBody">
+            <!-- Rows injected via JavaScript -->
+          </tbody>
+        </table>
+      </div>
+      <p id="emptyMessage" class="empty-msg">No student activities found. Add one above!</p>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
