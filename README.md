@@ -13,7 +13,7 @@ An educational institution wants a system to manage cultural and sports events. 
 - `docs/04-agile-board-mapping.md` – Set C
 - `.github/ISSUE_TEMPLATE/user-story.md` – GitHub issue template
 
-### Upload to GitHub
+### Uploaded to GitHub
 1. Create a repository named `Student-Activity-Management-System`.
 2. Upload these files while preserving the folder structure.
 3. Open **Projects** and create a Board project named `Student Activity Management Board`.
